@@ -11,6 +11,12 @@ updates:
     groups:
       dev-tooling:                 # ESLint, Jest-ийн шинэчлэлийг нэг PR болгоно
         dependency-type: development
+    ignore:
+      # pdfkit 0.21+ нь fontkit-ийг зөвхөн ES Module хэлбэрээр татдаг тул Jest (CommonJS) тестүүд
+      # "Must use import to load ES Module" алдаагаар унадаг (PR #60). Jest-ийн ESM тохиргоог
+      # шийдэх хүртэл 0.20.x дээр үлдэнэ.
+      - dependency-name: pdfkit
+        versions: [">=0.21.0"]
     labels: [dependencies]
 
   - package-ecosystem: github-actions
