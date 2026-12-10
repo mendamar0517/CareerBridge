@@ -104,11 +104,11 @@ UI давхарга болон бизнесийн API endpoint-ууд (проф�
 | Лаб 11 (11-01, PR #34) | Статик шинжилгээ | ESLint 9 (recommended + security + sonarjs + n + jest): 14 → 0. ReDoS (имэйлийн regex, 80 KB оролтод 4.4 с → 0.7 мс). npm audit: 31 (Moderate 27, Low 4), бүгд dev, production 0. CI-д lint + audit gate, Dependabot |
 | Лаб 12 (11-11, PR #47) | AI ашиглан код бичих, review | `src/auth.js` `authenticate()` (US-01). AI-ийн анхны код `f0ce8eb`, review-ийн засвар `d05b4d1`. Ерөнхий prompt → Python (буруу), тодорхой prompt → шаардлагын 7 зүйл бүгд. Review: 4 асуудал ([High] fail-open `isActive` → `!== true`; [Medium] lint; [Low] давхардал, тестийн өгөгдөл). `auth.test.js` 46 тест |
 | Лаб 13 (11-11, PR #48) | Prometheus, Grafana | `src/metrics.js` (prom-client): `http_requests_total`, `http_request_duration_seconds`, Node.js metrics; `GET /metrics`. Compose-д Prometheus (9090), Grafana (3001), provisioning-оор data source + 8 panel-тай dashboard. Alert: `HighRequestRate` (> 5 req/s), `HighLatencyP95`, `ApiDown`. Ачааллын үед: 8.35 req/s, 494 хүсэлт, p95 4.76 мс, `HighRequestRate` firing. CI `monitoring` job. CI-ийн Node 20 → 26 |
-| Лаб 14 (11-11) | DORA, Retrospective | Бодит өгөгдөл (deploy = main дээр GHCR руу push), 2026-10-23 – 11-11, 19.37 хоног. DF: 22 deploy, 1.14/өдөр, 4 өдөр → **High**. Lead time median 19 мин (багийн 8 мин, Dependabot 28 цаг) → **Elite**. CFR 1/22 = 4.5% (PR #29, arm64) → **Elite**. Time to restore 11 мин 20 с (PR #30) → **Elite**. Retrospective-ийн төсөл, 5 action item (багаар батлах) |
+| Лаб 14 (11-11) | DORA, Retrospective | Бодит өгөгдөл (deploy = main дээр GHCR руу push), 2026-10-23 – 11-11, 19.37 хоног. DF: 22 deploy, 1.14/өдөр, 4 өдөр → **High**. Lead time median 19 мин (багийн 8 мин, Dependabot 28 цаг) → **Elite**. CFR 1/22 = 4.5% (PR #29, arm64) → **Elite**. Time to restore 11 мин 20 с (PR #30) → **Elite**. Баримт: `docs/lab14.md` (11-11 – 12-10-ны нэмэлт ажиглалт, action item-ийн төлөв, Retrospective-ийн агенда). **Retrospective хурал хийгдээгүй** |
 
 ## 6. Хуваарь
 
-- Одоо: **11-р долоо хоног** (2026-11-09 – 11-15).
+- Одоо: **15-р долоо хоног** (2026-12-07 – 12-13).
 - **15-р долоо хоног (2026-12-07 – 12-13): эцсийн демо болон хамгаалалт.**
 - Хүрээ: **US-01 … US-15 бүгдийг хэрэгжүүлнэ.**
 - Долоо хоногийн огноог 8-р долоо хоног 2026-10-19 (Даваа)-нд эхэлнэ гэж тооцож гаргасан.
@@ -142,6 +142,8 @@ Sprint бүрийн SP (Лаб 03-ын үнэлгээгээр):
 
 **Бодит явц (2026-11-11):** Sprint 2-ын (9–10-р долоо хоног) User Story-уудаас зөвхөн US-01-ийн логик (бүртгэлийн validation, `authenticate()`) бэлэн болсон. Endpoint, JWT, US-03, US-11 хэрэгжээгүй. 9–12-р долоо хоногт хичээлийн лабораторийн дагуу CI/CD, Docker, Kubernetes, тест, статик шинжилгээнд анхаарсан. Release plan-ийг дахин хянах шаардлагатай (10-р хэсэг).
 
+**Бодит явц (2026-12-10):** US-01…US-15 бүгд 2026-11-11-нд нэг PR-ээр (PR #49: REST API + React frontend, 138 тест) хэрэгжсэн. Sprint 2–4-ийг төлөвлөсөн дарааллаар бус нэг дор хийсэн. Production-д (Render) байршуулаагүй. 11-16-аас хойш `main` руу шинэ deploy хийгдээгүй.
+
 ## 7. 15-р долоо хоногт хүлээгдэж буй үр дүн
 
 ### 7.1. Функционал үр дүн
@@ -159,7 +161,7 @@ Sprint бүрийн SP (Лаб 03-ын үнэлгээгээр):
 
 ### 7.2. Техникийн үр дүн
 
-| Үр дүн | Төлөв (2026-11-11) |
+| Үр дүн | Төлөв (2026-12-10) |
 |---|---|
 | Docker image → GHCR (amd64 + arm64), CI/CD | **Бэлэн** (Лаб 07–08) |
 | Docker Compose: API + PostgreSQL нэг командаар | **Бэлэн** (Лаб 08) |
@@ -167,9 +169,10 @@ Sprint бүрийн SP (Лаб 03-ын үнэлгээгээр):
 | Unit + integration тест, CI ногоон, coverage ≥ 80% | **Бэлэн** (Лаб 10). CI дээр lines 97.29%, branches 89.79% (Лаб 11-ийн үед) |
 | Статик шинжилгээ, dependency scan | **Бэлэн** (Лаб 11) |
 | Хяналт: Prometheus metrics, Grafana dashboard, alert | **Бэлэн** (Лаб 13) |
-| Байршуулсан демо хувилбар (Render, URL) | Төлөвлөсөн |
+| REST API (US-01…US-15), React frontend | **Бэлэн** (PR #49, #54). Локалд `docker compose up` → http://localhost:3000, демо бүртгэл `db/init/02_seed.sql` |
+| Байршуулсан демо хувилбар (Render, URL) | Хийгдээгүй |
 | REST API ба OpenAPI (Swagger) баримт бичиг | Төлөвлөсөн |
-| Migration болон seed-тэй өгөгдлийн сан (Prisma) | Төлөвлөсөн. Одоо `db/init/01_schema.sql` + `pg` |
+| Migration болон seed-тэй өгөгдлийн сан | Seed бэлэн (`db/init/02_seed.sql`). Migration хэрэгсэлгүй: `db/init/*.sql` зөвхөн хоосон DB дээр ажиллана |
 
 ### 7.3. Процессын артефакт
 
@@ -188,20 +191,20 @@ Sprint бүрийн SP (Лаб 03-ын үнэлгээгээр):
 3. Acceptance Criteria бүгд биелсэн.
 4. Staging орчинд байршсан.
 
-## 8. Технологийн стек (батлагдсан 2026-10-21, бодит төлөв 2026-11-11)
+## 8. Технологийн стек (батлагдсан 2026-10-21, бодит төлөв 2026-12-10)
 
 Багш технологийн шаардлага тавиагүй тул сонголтыг багийн одоогийн суурь (Node.js 20, Jest, GitHub Actions), 3 хүний бүрэлдэхүүн болон 7 долоо хоногийн хугацаанд тохируулж хийсэн.
 
 | Давхарга | Технологи | Үндэслэл |
 |---|---|---|
 | Хэл | JavaScript (Node.js 26) | Нэг хэлээр frontend ба backend хоёуланг бичнэ. Docker image `node:26-alpine`, CI Node 26 (PR #48-аар нийцүүлсэн), `engines >=22` |
-| Backend | Express.js 4, REST API | Энгийн, сурахад хурдан. `src/` дахь validation функцуудыг дахин ашиглана |
+| Backend | Express.js 5, REST API (`/api/v1`) | Энгийн, сурахад хурдан. `src/` дахь validation функцуудыг дахин ашиглана |
 | Оролтын шалгалт | Zod | Request body-г шалгах, алдааны мэдээлэл буцаах (US-01) |
-| ORM / migration | Prisma | Migration, seed, төрлийн аюулгүй query. View болон функционал индексийг custom SQL migration-аар нэмнэ. **Одоо:** `pg` Pool + `db/init/01_schema.sql` (Prisma хараахан нэвтрээгүй) |
+| ORM / migration | Prisma | Migration, seed, төрлийн аюулгүй query. **Бодит:** Prisma ашиглаагүй. `pg` Pool + SQL query, `db/init/01_schema.sql` + `02_seed.sql` |
 | Өгөгдлийн сан | PostgreSQL 16 | 9-р хэсгийг үзнэ үү |
 | Нэвтрэлт | JWT (access token) + bcrypt | Үүргээр эрх хязгаарлах, нууц үгийг hash хэлбэрээр хадгалах |
-| Frontend | React 18 + Vite, React Router, Tailwind CSS | Компонентод суурилсан SPA, хурдан build хийнэ |
-| CV PDF | PDFKit | Сервер талд PDF үүсгэнэ (US-05) |
+| Frontend | React 19 + Vite 8, React Router 7, Tailwind CSS 3.4 | Компонентод суурилсан SPA. Express нь `web/dist`-ийг ижил домэйноос түгээнэ. Tailwind 4 руу шилжээгүй (Dependabot-д major-ийг алгасна) |
+| CV PDF | PDFKit 0.20 + DejaVu Sans | Сервер талд кирилл PDF үүсгэнэ (US-05). 0.21+ нь ESM тул Jest-тэй нийцэхгүй (PR #60) |
 | Тест | Jest 30 + Supertest | Unit, API, mock, PostgreSQL integration тест. Coverage босго 80% |
 | CI/CD | GitHub Actions: `build-and-test` (lint, audit, PostgreSQL service, coverage) → `docker` (GHCR push) + `k8s` (kind) | Лаб 07–11-д бэлэн болсон |
 | Статик шинжилгээ | ESLint 10 (security, sonarjs, n, jest), `npm audit`, Dependabot | Лаб 11 |
@@ -260,6 +263,7 @@ Sprint бүрийн SP (Лаб 03-ын үнэлгээгээр):
 - K05/K06 (US-03): картын төлөв болон repo-ийн бодит кодын зөрүүг тодруулах.
 - Release plan (6.1): Sprint 2-ын ихэнх US хэрэгжээгүй, Sprint 4 нь capacity-аас 10 SP давсан → хуваарийг дахин хянах.
 - **Dummy hash-ийн cost:** `src/auth.js`-ийн `DUMMY_PASSWORD_HASH` cost 12. Бүртгэлийн bcrypt cost-той ижил байх ёстой (timing хамгаалалт).
-- **Retrospective-ийн action item (санал, багаар батлах):** (1) Release plan / MVP хүрээг дахин тогтоох (PO, 11-13); (2) branch protection, 1 approval, PR template-д AI ашигласан эсэх (SM, 11-12); (3) гишүүн бүр Sprint бүрт ≥ 1 US-ийн PR; (4) Render-т байршуулж DORA-г production-оор дахин хэмжих (11-20); (5) Velocity/Burndown хөтлөх, Dependabot-ийн PR-ыг 24 цагт шийдэх.
-- npm audit: minimatch (Moderate), deepmerge (Low) нь dev хамааралд байгаа. Эрсдлийг хүлээн зөвшөөрсөн, Dependabot-оор хянана.
+- **Retrospective (Лаб 14):** хурал хийгдээгүй. 11-11-ний 5 action item-ийн 12-10-ны төлөв: (2) branch protection, (3) гишүүдийн PR, (4) Render, (5) Dependabot 24 цаг биелээгүй; (1) нотолгоогүй. Дэлгэрэнгүй, хурлын агенда: `docs/lab14.md`.
+- **Процесс:** 11-16-нд 3 commit PR-гүйгээр `main` руу шууд push хийгдсэн (DoD-ийн 1-р заалтыг зөрчсөн).
+- npm audit: minimatch (Moderate), deepmerge (Low) нь dev хамааралд байгаа. Эрсдлийг хүлээн зөвшөөрсөн, Dependabot-оор хянана. 12-10: dev хамаарлын `cross-spawn` 7.0.0–7.1.0-д **Critical** advisory гарч CI-ийн audit gate зогсоосон → 7.1.2 болгож зассан (`chore/deps-dec`).
 - CI-ийн анхааруулга: `ubuntu-latest` Ubuntu 26 руу шилжиж байгаа.
