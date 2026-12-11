@@ -22,7 +22,7 @@ const latencies = [];
 let errors = 0;
 
 async function hit() {
-  const s = bag[Math.floor(Math.random() * bag.length)]; // eslint-disable-line sonarjs/pseudo-random -- ачааллын хуваарилалт, аюулгүй байдалд хамаагүй
+  const s = bag[Math.floor(Math.random() * bag.length)];
   const start = performance.now();
   try {
     const res = await fetch(BASE + s.path, {
